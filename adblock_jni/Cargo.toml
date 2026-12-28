@@ -1,0 +1,18 @@
+[package]
+name = "adblock_jni"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+adblock = { version = "0.9", default-features = false, features = ["embedded-domain-resolver"] }
+jni = "0.21"
+rmp = "=0.8.14"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "z"
