@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
@@ -14,49 +16,82 @@
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="2.5dp"
         android:layout_gravity="top"
-        android:progressTint="#FF0033"
         android:progressBackgroundTint="#00000000"
+        android:progressTint="#FF0033"
         android:visibility="gone" />
 
-    <!-- لوحة Volume Master -->
+    <View
+        android:id="@+id/controlBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#70000000"
+        android:visibility="gone" />
+
+    <!-- AMOLED Control Panel -->
     <LinearLayout
-        android:id="@+id/volumePanel"
-        android:layout_width="230dp"
+        android:id="@+id/controlPanel"
+        android:layout_width="275dp"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="124dp"
-        android:background="#E6141414"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="72dp"
+        android:background="@drawable/bg_control_panel"
+        android:elevation="16dp"
         android:orientation="vertical"
-        android:padding="12dp"
+        android:padding="16dp"
         android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Controls"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btnClosePanel"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_close" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/volumeLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Volume: 100%"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:text="Volume Boost  100%"
+                android:textColor="#DCDCDC"
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/volumeReset"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="4dp"
+                android:background="@drawable/bg_chip_btn"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
                 android:text="Reset"
                 android:textColor="#FF4455"
-                android:textSize="12sp"
+                android:textSize="11.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -64,25 +99,67 @@
             android:id="@+id/volumeSeekBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="10dp"
             android:max="300"
             android:progress="0"
             android:progressTint="#FF0033"
             android:thumbTint="#FF0033" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="8dp"
+            android:background="#1FFFFFFF" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchHideShorts"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:text="Hide Shorts"
+            android:textColor="#EAEAEA"
+            android:textSize="13.5sp"
+            app:thumbTint="@color/switch_thumb"
+            app:trackTint="@color/switch_track" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchSponsorBlock"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:text="SponsorBlock"
+            android:textColor="#EAEAEA"
+            android:textSize="13.5sp"
+            app:thumbTint="@color/switch_thumb"
+            app:trackTint="@color/switch_track" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchDislikes"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:text="Dislike Count"
+            android:textColor="#EAEAEA"
+            android:textSize="13.5sp"
+            app:thumbTint="@color/switch_thumb"
+            app:trackTint="@color/switch_track" />
     </LinearLayout>
 
-    <!-- زر فتح Volume Master -->
-    <TextView
-        android:id="@+id/volumeToggleBtn"
-        android:layout_width="42dp"
-        android:layout_height="42dp"
+    <!-- Edge-Docked Control Tab (flush on right edge, hidden in fullscreen) -->
+    <ImageView
+        android:id="@+id/controlToggleBtn"
+        android:layout_width="28dp"
+        android:layout_height="52dp"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="14dp"
-        android:layout_marginBottom="72dp"
-        android:background="#B31A1A1A"
-        android:gravity="center"
-        android:text="🔊"
-        android:textSize="17sp" />
+        android:layout_marginEnd="0dp"
+        android:layout_marginBottom="116dp"
+        android:alpha="0.85"
+        android:background="@drawable/bg_edge_tab"
+        android:elevation="10dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="17dp"
+        android:paddingBottom="17dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_tune" />
 
     <FrameLayout
         android:id="@+id/fullscreenContainer"
