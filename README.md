@@ -1,68 +1,102 @@
+<div align="center">
+
 # YouTube Clean
 
-A lightweight, AMOLED-black Android YouTube client (`arm64-v8a`) powered by Kotlin `WebView` and a native **Rust** ad-blocking engine (`adblock-rust` via JNI). Built for speed, minimal RAM/APK footprint, and uninterrupted playback.
+**A lightweight, pure AMOLED-black YouTube client for Android.**  
+Powered by Kotlin WebView and a native Rust ad-blocking engine over JNI.
 
-[![Build & Release APK](https://github.com/jastmohammed/yout/actions/workflows/build.yml/badge.svg)](https://github.com/jastmohammed/yout/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](LICENSE)
+<p>
+  <a href="https://github.com/jastmohammed/yout/releases/latest">
+    <img src="https://img.shields.io/github/v/release/jastmohammed/yout?style=for-the-badge&color=ff0033&label=Download" alt="Latest Release" />
+  </a>
+  <img src="https://img.shields.io/badge/Android-7.0%2B%20(arm64)-181818?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Android" />
+  <img src="https://img.shields.io/badge/Kotlin%20%2B%20Rust-JNI-181818?style=for-the-badge&logo=rust&logoColor=orange" alt="Kotlin + Rust" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-181818?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/jastmohammed/yout/releases/latest"><strong>Download APK</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#installation">Installation</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#building-from-source">Build from Source</a>
+</p>
+
+</div>
+
+---
 
 ## Features
 
-* **Hybrid Ad Blocking (Rust + JS):** Native `adblock-rust` filtering over JNI paired with an O(1) Kotlin fast-path allow/block list, early JSON ad-pruning (`adPlacements`, `playerAds`, `adSlots`), instant `ad_break` JSON interception, and automatic playback-position recovery to eliminate pre-roll black screens and mid-roll resets.
-* **True AMOLED Black UI:** Pure `#000000` theme with rounded thumbnails and automatic removal of "Open App" / install banners and promotional shelves.
-* **Edge-Docked Control Panel:** Minimal draggable side tab flush on the right edge (automatically hidden in fullscreen) providing instant toggles without reloading:
-  * **Volume Boost (100% - 400%):** Real-time Web Audio API `GainNode` with dynamic range compression to prevent clipping.
-  * **Hide Shorts:** Toggle Shorts shelves, feed items, and the Shorts navigation tab on/off.
-  * **SponsorBlock:** Automatically skips sponsor, self-promo, and interaction segments.
-  * **Return YouTube Dislike:** Displays dislike counts directly on the dislike button.
-* **Background Playback & Media Controls:** Continues playing with the screen off or when switching apps - including automatic transition from fullscreen mode - backed by an Android `MediaSession` notification with play/pause, `-10s` / `+10s`, live progress bar, seek support, video thumbnail artwork, and Bluetooth headset controls.
-* **Deep Links:** Directly handles `youtube.com`, `m.youtube.com`, and `youtu.be` links.
-* **Lightweight Footprint:** Targets `arm64-v8a` with zero heavy media/Python/FFmpeg dependencies (~3-5 MB APK).
+| Feature | Description |
+| :--- | :--- |
+| **Native Rust Ad-Blocker** | Powered by `adblock-rust` over JNI with an `O(1)` fast-path filter, early JSON ad-pruning, and automatic playback-position recovery to prevent black screens and mid-roll resets. |
+| **True AMOLED Black UI** | Pure `#000000` interface with rounded thumbnails and automatic removal of "Open App" prompts and promotional banners. |
+| **Background Playback** | Keeps playing with the screen off or while switching apps — including seamless exit from fullscreen mode. |
+| **Full Media Controls** | Native Android `MediaSession` notification with play/pause, `-10s` / `+10s`, live seek bar, duration, video artwork, and Bluetooth controls. |
+| **Edge-Docked Control Panel** | Minimal draggable side tab flush on the right edge (auto-hidden in fullscreen) with instant toggles — no page reload required. |
+| **Volume Boost** | Real-time Web Audio API amplifier (`100%` to `400%`) with dynamic compression to prevent distortion. |
+| **SponsorBlock & Dislikes** | Automatically skips sponsor, self-promo, and interaction segments, and restores the dislike counter. |
+| **Hide Shorts** | One-tap toggle to remove Shorts shelves, feed cards, and the Shorts navigation tab. |
+| **Deep Link Support** | Opens `youtube.com`, `m.youtube.com`, and `youtu.be` links directly. |
+
+---
 
 ## Installation
 
-1. Download the latest `YouTubeClean-v*-arm64-v8a.apk` from the [Releases](https://github.com/jastmohammed/yout/releases) page.
-2. Install the APK on any Android 7.0+ (`arm64-v8a`) device.
-3. Grant the notification permission when prompted to enable background media controls.
+1. Go to the [**Latest Release**](https://github.com/jastmohammed/yout/releases/latest) page and download the `.apk` file.
+2. Install it on any Android 7.0+ (`arm64-v8a`) device.
+3. Allow notifications when prompted to enable background playback controls.
 
-## Architecture
+---
+
+<details>
+<summary><strong>Project Architecture</strong></summary>
 
 ```text
 app/
-|-- src/main/java/com/example/youtube/
-|   |-- MainActivity.kt        # WebView host, O(1) fast-path filter, JS enhancements, AMOLED control panel
-|   |-- BackgroundWebView.kt   # Prevents WebView suspension when backgrounded
-|   |-- PlaybackService.kt     # Foreground MediaSession service with seek, duration & artwork
-|   \-- AdblockEngine.kt       # JNI bridge to native Rust engine
-\-- src/main/assets/
-    \-- yt_filters.txt         # Filter list loaded into adblock-rust
-adblock_jni/                   # Rust crate wrapping adblock-rust for aarch64-linux-android
+├── src/main/java/com/example/youtube/
+│   ├── MainActivity.kt        # WebView host, fast-path filter, JS enhancements, edge control panel
+│   ├── BackgroundWebView.kt   # Prevents WebView suspension in background
+│   ├── PlaybackService.kt     # Foreground MediaSession service (seek, duration, artwork)
+│   └── AdblockEngine.kt       # JNI bridge to adblock-rust
+└── src/main/assets/
+    └── yt_filters.txt         # Filter rules loaded into Rust engine
+adblock_jni/                   # Native Rust crate compiled for aarch64-linux-android
 ```
 
-## Building from Source
+</details>
+
+<details>
+<summary><strong>Building from Source</strong></summary>
 
 ### Prerequisites
-* JDK 17
-* Android SDK & NDK (`27.2.12479018`)
-* Rust toolchain with `aarch64-linux-android` target and `cargo-ndk`
+- JDK 17
+- Android SDK & NDK (`27.2.12479018`)
+- Rust toolchain with `aarch64-linux-android` target and `cargo-ndk`
 
 ### Build Steps
-
 ```bash
-# 1. Compile the Rust JNI ad-blocker for arm64-v8a
+# 1. Build the native Rust ad-blocking library (arm64-v8a)
 cd adblock_jni
 cargo ndk -t arm64-v8a -o ../app/src/main/jniLibs build --release
 cd ..
 
-# 2. Build the signed Release APK
+# 2. Build the Release APK
 ./gradlew :app:assembleRelease
 ```
 
-The APK will be generated in `app/build/outputs/apk/release/`.
+The generated APK will be in `app/build/outputs/apk/release/`.
 
-## Disclaimer
+</details>
 
-This project is an independent, open-source client wrapper intended for personal and educational use. It is not affiliated with, endorsed by, or associated with YouTube or Google LLC.
+---
 
-## License
-
-Released under the [MIT License](LICENSE).
+<div align="center">
+  <sub>Independent open-source client for personal and educational use. Not affiliated with YouTube or Google LLC.</sub><br/>
+  <sub>Released under the <a href="LICENSE">MIT License</a>.</sub>
+</div>
