@@ -12,3 +12,4 @@
 *.keystore
 adblock_jni/target/
 dist/
+keystore.properties

@@ -3,6 +3,9 @@
     <style name="Base.Theme.Youtube" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+            <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
     </style>
 
     <style name="Theme.Youtube" parent="Base.Theme.Youtube" />

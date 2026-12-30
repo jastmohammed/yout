@@ -34,15 +34,16 @@ Powered by Kotlin WebView and a native Rust ad-blocking engine over JNI.
 
 | Feature | Description |
 | :--- | :--- |
-| **Native Rust Ad-Blocker** | Powered by `adblock-rust` over JNI with an `O(1)` fast-path filter, early JSON ad-pruning, and automatic playback-position recovery to prevent black screens and mid-roll resets. |
-| **True AMOLED Black UI** | Pure `#000000` interface with rounded thumbnails and automatic removal of "Open App" prompts and promotional banners. |
-| **Background Playback** | Keeps playing with the screen off or while switching apps — including seamless exit from fullscreen mode. |
-| **Full Media Controls** | Native Android `MediaSession` notification with play/pause, `-10s` / `+10s`, live seek bar, duration, video artwork, and Bluetooth controls. |
-| **Edge-Docked Control Panel** | Minimal draggable side tab flush on the right edge (auto-hidden in fullscreen) with instant toggles — no page reload required. |
-| **Volume Boost** | Real-time Web Audio API amplifier (`100%` to `400%`) with dynamic compression to prevent distortion. |
-| **SponsorBlock & Dislikes** | Automatically skips sponsor, self-promo, and interaction segments, and restores the dislike counter. |
-| **Hide Shorts** | One-tap toggle to remove Shorts shelves, feed cards, and the Shorts navigation tab. |
-| **Deep Link Support** | Opens `youtube.com`, `m.youtube.com`, and `youtu.be` links directly. |
+| **Native Rust Ad-Blocker** | Powered by `adblock-rust` over JNI with an `O(1)` fast-path filter, early JSON ad-pruning, and automatic playback-position recovery. |
+| **7 Themes & Custom Accent** | Pure **AMOLED**, **Goth Glass** (Liquid Glass), **Frosted Midnight**, **Crimson Velvet**, **Neon Glass**, **Terminal**, and **Catppuccin Mocha**, plus a custom RGB accent color picker. |
+| **Background & Nonstop Play** | Keeps playing with the screen off via native `MediaSession` controls (seek, duration, artwork) and bypasses `"Are you still there?"` popups automatically. |
+| **Preferred Quality** | Defaults to `1080p` with quick switches (`Auto` to `4K`) while still respecting manual quality changes per video. |
+| **Fullscreen Gestures & Awake** | Vertical swipe gestures on left/right edges for brightness and volume, plus automatic screen keep-awake during playback. |
+| **Speed, Loop & Sleep Timer** | Instant `1x`–`2x` speed buttons, single-tap video loop, and a live sleep timer (`15m / 30m / 60m / End of video`). |
+| **SponsorBlock & Dislikes** | Skips sponsor, self-promo, and interaction segments (with optional intro/outro skipping) and restores the dislike counter. |
+| **Focus Mode & Hide Shorts** | One-tap toggles to hide comments/recommendations, Shorts shelves, and GPU-heavy Ambient Mode. |
+| **Volume Boost & Pull-to-Refresh** | Real-time Web Audio API amplifier (`100%`–`400%`) with distortion limiter, plus native pull-to-refresh. |
+| **In-App Updater & Deep Links** | Checks GitHub Releases automatically for new versions and opens `youtube.com` / `youtu.be` links directly. |
 
 ---
 
@@ -52,6 +53,8 @@ Powered by Kotlin WebView and a native Rust ad-blocking engine over JNI.
 2. Install it on any Android 7.0+ (`arm64-v8a`) device.
 3. Allow notifications when prompted to enable background playback controls.
 
+> **Upgrading from beta (`0.2.x` / debug builds):** Uninstall the old beta once before installing `v1.0.0`. All future releases are signed with the same permanent release key so updates preserve your login session automatically.
+
 ---
 
 <details>
@@ -60,13 +63,15 @@ Powered by Kotlin WebView and a native Rust ad-blocking engine over JNI.
 ```text
 app/
 ├── src/main/java/com/example/youtube/
-│   ├── MainActivity.kt        # WebView host, fast-path filter, JS enhancements, edge control panel
-│   ├── BackgroundWebView.kt   # Prevents WebView suspension in background
-│   ├── PlaybackService.kt     # Foreground MediaSession service (seek, duration, artwork)
-│   └── AdblockEngine.kt       # JNI bridge to adblock-rust
+│   ├── MainActivity.kt             # WebView host, fast-path filter, themes, JS bridge, controls
+│   ├── BackgroundWebView.kt        # Prevents WebView suspension in background
+│   ├── PlaybackService.kt          # Foreground MediaSession service (seek, duration, artwork)
+│   ├── GestureFullscreenLayout.kt  # Fullscreen swipe gestures for brightness and volume
+│   ├── PullRefreshLayout.kt        # Lightweight native pull-to-refresh wrapper
+│   └── AdblockEngine.kt            # JNI bridge to adblock-rust
 └── src/main/assets/
-    └── yt_filters.txt         # Filter rules loaded into Rust engine
-adblock_jni/                   # Native Rust crate compiled for aarch64-linux-android
+    └── yt_filters.txt              # Filter rules loaded into Rust engine
+adblock_jni/                        # Native Rust crate compiled for aarch64-linux-android
 ```
 
 </details>
